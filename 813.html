@@ -1,0 +1,345 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Formulate LUNA questions yourself</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css"/>
+<style>body{margin:0;background:#eef3fa;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;padding:24px;} .wrap{width:100%;max-width:1040px;}</style>
+</head>
+<body><div class="wrap">
+<style>
+  #luna * { box-sizing: border-box; }
+  #luna {
+    position: relative;
+    --blue: #2563eb; --blue-hover:#1d4ed8; --blue-bg:#eaf2fe; --blue-border:#bfdbfe; --blue-text:#1d4ed8;
+    --green: #16a34a; --green-bg:#eafaf0; --green-border:#bbead0; --green-text:#15803d;
+    --orange: #f97316; --orange-bg:#fff7ed; --orange-border:#fed7aa; --orange-text:#c2410c;
+    --purple: #8b5cf6; --purple-bg:#f5f0ff; --purple-border:#ddd6fe; --purple-text:#6d28d9;
+    --amber: #d97706; --amber-bg:#fffbeb; --amber-border:#fde68a; --amber-text:#b45309;
+    --red: #ef4444; --red-bg:#fee2e2; --red-border:#fca5a5; --red-text:#b91c1c;
+    --page-bg:#eef3fa; --ink:#111827; --gray:#6b7280; --gray-light:#9ca3af;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--page-bg); border-radius: 16px; padding: 1.75rem; width: 100%;
+  }
+  #luna .hidden { display: none !important; }
+  #luna .badge {
+    display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1px solid var(--blue-border);
+    color: var(--blue-text); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  #luna h1 { font-size: 24px; font-weight: 700; color: var(--ink); margin: 0 0 6px; line-height: 1.3; }
+  #luna .sub { font-size: 14px; color: var(--gray); margin: 0 0 16px; line-height: 1.5; }
+
+  #luna .ai-row {
+    display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e3e8f0; border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 18px; font-size: 12px; color: var(--gray);
+  }
+  #luna .ai-toggle {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 12px;
+    font-weight: 600; color: var(--ink); background: #f4f7fc; border: 1px solid #dbe3ef; border-radius: 999px; padding: 5px 12px 5px 6px;
+  }
+  #luna .ai-dot { width: 30px; height: 17px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background 0.15s; flex-shrink:0; }
+  #luna .ai-dot::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+  #luna .ai-toggle.on .ai-dot { background: var(--blue); }
+  #luna .ai-toggle.on .ai-dot::after { left: 15px; }
+
+  #luna .layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { #luna .layout { grid-template-columns: 1fr; } }
+
+  #luna .info-box {
+    background: var(--blue-bg); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  }
+  #luna .info-box.plain { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; }
+  #luna .info-icon {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--blue-text);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px;
+  }
+  #luna .info-box.plain .info-icon { width: 30px; height: 30px; font-size: 15px; margin-bottom: 0; }
+  #luna .info-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  #luna .info-desc { font-size: 12.5px; color: var(--ink); opacity: 0.85; line-height: 1.55; }
+
+  #luna .dim-card { background: #fff; border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(17,24,39,0.05); padding: 18px 20px; margin-bottom: 14px; }
+  #luna .dim-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  #luna .dim-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; background: var(--tint); color: var(--ac); }
+  #luna .dim-card.linked    .dim-icon { --tint: var(--green-bg);  --ac: var(--green); }
+  #luna .dim-card.uncertain .dim-icon { --tint: var(--blue-bg);   --ac: var(--blue); }
+  #luna .dim-card.nonlinear .dim-icon { --tint: var(--orange-bg); --ac: var(--orange); }
+  #luna .dim-card.ambiguous .dim-icon { --tint: var(--purple-bg); --ac: var(--purple); }
+  #luna .dim-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  #luna .dim-card.linked    .dim-name { color: var(--green-text); }
+  #luna .dim-card.uncertain .dim-name { color: var(--blue-text); }
+  #luna .dim-card.nonlinear .dim-name { color: var(--orange-text); }
+  #luna .dim-card.ambiguous .dim-name { color: var(--purple-text); }
+  #luna .dim-prompt { font-size: 12.5px; color: var(--gray); line-height: 1.4; margin-bottom: 8px; }
+  #luna .dim-luna-chip {
+    display: inline-flex; font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; border: 1px solid;
+  }
+  #luna .dim-card.linked    .dim-luna-chip { color: var(--green-text);  border-color: var(--green-border);  background: var(--green-bg); }
+  #luna .dim-card.uncertain .dim-luna-chip { color: var(--blue-text);   border-color: var(--blue-border);   background: var(--blue-bg); }
+  #luna .dim-card.nonlinear .dim-luna-chip { color: var(--orange-text); border-color: var(--orange-border); background: var(--orange-bg); }
+  #luna .dim-card.ambiguous .dim-luna-chip { color: var(--purple-text); border-color: var(--purple-border); background: var(--purple-bg); }
+
+  #luna .dim-input-wrap { position: relative; margin-bottom: 10px; }
+  #luna .dim-textarea {
+    width: 100%; min-height: 64px; resize: vertical; border: 1px solid #dbe3ef; border-radius: 10px;
+    padding: 12px 12px 22px; font-size: 13px; font-family: inherit; color: var(--ink); background: #fbfcfe;
+  }
+  #luna .dim-textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  #luna .dim-counter { position: absolute; right: 10px; bottom: 8px; font-size: 10.5px; color: var(--gray-light); }
+
+  #luna .dim-footer { display: flex; align-items: center; justify-content: flex-end; }
+  #luna .btn-check {
+    display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--blue-text);
+    border: 1px solid var(--blue-border); font-size: 12.5px; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer;
+  }
+  #luna .btn-check:hover { background: var(--blue-bg); }
+  #luna .btn-check:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  #luna .dim-feedback {
+    margin-top: 12px; border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.55; display: flex; gap: 8px; align-items: flex-start;
+  }
+  #luna .dim-feedback.strong     { background: var(--green-bg);  border: 1px solid var(--green-border); }
+  #luna .dim-feedback.acceptable { background: var(--amber-bg);  border: 1px solid var(--amber-border); }
+  #luna .dim-feedback.weak       { background: var(--red-bg);    border: 1px solid var(--red-border); }
+  #luna .dim-feedback i { margin-top: 1px; font-size: 13px; flex-shrink: 0; }
+  #luna .dim-feedback.strong i     { color: var(--green-text); }
+  #luna .dim-feedback.acceptable i { color: var(--amber-text); }
+  #luna .dim-feedback.weak i       { color: var(--red-text); }
+  #luna .fb-tag { font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 10.5px; display: block; margin-bottom: 2px; }
+  #luna .dim-feedback.strong .fb-tag     { color: var(--green-text); }
+  #luna .dim-feedback.acceptable .fb-tag { color: var(--amber-text); }
+  #luna .dim-feedback.weak .fb-tag       { color: var(--red-text); }
+  #luna .fb-ai-note { display: block; margin-top: 4px; font-size: 10.5px; color: var(--gray); font-style: italic; }
+
+  #luna .progress-pill { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #dbe3ef; color: var(--ink); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+  #luna .progress-pill span { color: var(--blue-text); }
+  #luna .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  #luna .reset-pill {
+    display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #d7deea;
+    color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  }
+  #luna .reset-pill:hover { background: #f4f7fc; }
+  #luna .bottom-row { display: flex; justify-content: flex-end; margin-top: 6px; }
+</style>
+
+<div id="luna">
+<h2 style="position:absolute; width:1px; height:1px; overflow:hidden;">Write one question per LUNA dimension for the given decision, then check each against the automated LUNA rubric.</h2>
+
+<span class="badge"><i class="ti ti-pencil" style="font-size:14px" aria-hidden="true"></i>Microtask</span>
+<h1>Formulate LUNA questions yourself</h1>
+<p class="sub">Write one strong question for each LUNA dimension before this decision is approved.</p>
+
+<div class="progress-row">
+  <div class="progress-pill"><i class="ti ti-list-check"></i><span id="luna-progress">0</span> of 4 dimensions checked</div>
+</div>
+
+<div class="ai-row">
+  <span class="ai-toggle" id="luna-ai-toggle"><span class="ai-dot"></span>AI feedback (beta)</span>
+  <span>Rule-based scoring runs instantly. Toggle this on for richer AI feedback \u2014 only works when this task is opened inside a Claude.ai artifact.</span>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="info-box">
+      <div class="info-icon"><i class="ti ti-truck-delivery"></i></div>
+      <div class="info-title">Situation</div>
+      <div class="info-desc">An e-commerce team wants to offer next-day delivery for a larger part of the product portfolio. The idea is attractive for customers, but some products are stored only in central warehouses, some have unstable demand, and transport capacity is limited during peak periods. Customer service likes the promise while logistics is unsure whether the network can support it reliably.</div>
+    </div>
+    <div class="info-box plain">
+      <div class="info-icon"><i class="ti ti-pencil"></i></div>
+      <div class="info-desc" style="opacity:1;">Write one strong question for each LUNA dimension before this decision is approved.</div>
+    </div>
+  </div>
+
+  <div id="luna-dims"></div>
+</div>
+
+<div class="bottom-row">
+  <span class="reset-pill" id="luna-reset"><i class="ti ti-refresh"></i>Reset all questions</span>
+</div>
+</div>
+
+<script>
+(function(){
+const AI_MODEL = 'claude-sonnet-4-6';
+
+const DIMENSIONS = [
+  {
+    key:'linked', name:'Linked', icon:'ti-link', prompt:'What is connected to this decision?',
+    coreQ:'ask what parts of the system are connected to the decision',
+    hint:'specific parts of the system (which suppliers, warehouses, functions, or processes)',
+    cues:['affected','connected','warehouse','transport','customer service','it ','order cut-off','cut-off','demand planning','function','process','dependenc','supplier','inventory','system','network']
+  },
+  {
+    key:'uncertain', name:'Uncertain', icon:'ti-help', prompt:'What do we not know yet?',
+    coreQ:'ask what is unknown or hard to predict',
+    hint:'what\u2019s unknown (demand, timing, customer behavior, reliability)',
+    cues:['uncertain','confidence','forecast','demand','peak','variability','not know','assume','scenario','capacity','reliab','customer behavior','predict','unknown','stable','vary']
+  },
+  {
+    key:'nonlinear', name:'Non-linear', icon:'ti-trending-up', prompt:'Could a small change create a large effect?',
+    coreQ:'ask whether a small change could create a disproportionately large effect',
+    hint:'the small trigger and the large consequence it could cause',
+    cues:['small','large','effect','disproportion','overload','cascade','ripple','threshold','bottleneck','amplif','minor','major','tip','spread','shortage']
+  },
+  {
+    key:'ambiguous', name:'Ambiguous', icon:'ti-arrows-shuffle', prompt:'Who might see this differently?',
+    coreQ:'ask who may interpret the decision differently and why',
+    hint:'which stakeholders might disagree and why (sales, logistics, finance, customer service)',
+    cues:['interpret','differently','disagree','perspective','trade-off','tradeoff','define','stakeholder','function','view','success mean','concerned','priorit']
+  }
+];
+
+let aiEnabled = false;
+let checkedCount = {};
+const container = document.getElementById('luna');
+
+function scoreQuestion(dim, raw){
+  const text = raw.trim();
+  const wordCount = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  const isQuestion = /\?\s*$/.test(text) || /^(what|how|why|could|would|might|does|is|are|who|when|will|can|should)\b/i.test(text);
+  const lower = text.toLowerCase();
+  const hits = dim.cues.filter(function(c){ return lower.indexOf(c) !== -1; });
+
+  if (!text) return { tier:'weak', feedback:'Write a question before checking.' };
+  if (!isQuestion) return { tier:'weak', feedback:'This doesn\u2019t read as a question yet \u2014 start with what, how, why, or could, and end with a question mark.' };
+  if (hits.length >= 2 && wordCount >= 12) {
+    return { tier:'strong', feedback:'Strong \u2014 it names specific details relevant to "' + dim.name + '."' };
+  }
+  if (hits.length >= 1 && wordCount >= 6) {
+    return { tier:'acceptable', feedback:'Acceptable, but fairly general. Try naming ' + dim.hint + ' to sharpen it.' };
+  }
+  return { tier:'weak', feedback:'Too broad \u2014 it doesn\u2019t clearly ' + dim.coreQ + '. Try naming ' + dim.hint + '.' };
+}
+
+async function requestAIFeedback(dim, text){
+  const prompt = 'You are grading a supply-chain learner\u2019s question against the LUNA framework dimension "' + dim.name +
+    '" (' + dim.prompt + '). Core evaluation question: does the question ' + dim.coreQ + '? ' +
+    'The learner wrote: "' + text + '". ' +
+    'Respond with ONLY minified JSON, no markdown fences, in exactly this shape: {"tier":"strong|acceptable|weak","feedback":"one encouraging sentence, max 20 words, explaining why"}';
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: AI_MODEL,
+        max_tokens: 200,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await response.json();
+    const textOut = (data.content || []).filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.text; }).join('');
+    const clean = textOut.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+    if (parsed && parsed.tier && parsed.feedback) return parsed;
+    return null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function renderDims(){
+  const wrap = document.getElementById('luna-dims');
+  wrap.innerHTML = '';
+  DIMENSIONS.forEach(function(dim){
+    const card = document.createElement('div');
+    card.className = 'dim-card ' + dim.key;
+    card.innerHTML =
+      '<div class="dim-top">' +
+        '<div class="dim-icon"><i class="ti ' + dim.icon + '"></i></div>' +
+        '<div>' +
+          '<div class="dim-name">' + dim.name + '</div>' +
+          '<div class="dim-prompt">' + dim.prompt + '</div>' +
+          '<span class="dim-luna-chip">LUNA</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dim-input-wrap">' +
+        '<textarea class="dim-textarea" id="luna-input-' + dim.key + '" maxlength="150" placeholder="Type your question here\u2026"></textarea>' +
+        '<span class="dim-counter" id="luna-counter-' + dim.key + '">0 / 150</span>' +
+      '</div>' +
+      '<div class="dim-footer">' +
+        '<button class="btn-check" id="luna-check-' + dim.key + '"><i class="ti ti-circle-check" aria-hidden="true"></i>Check question</button>' +
+      '</div>' +
+      '<div class="dim-feedback hidden" id="luna-feedback-' + dim.key + '"></div>';
+    wrap.appendChild(card);
+
+    const input = card.querySelector('#luna-input-' + dim.key);
+    const counter = card.querySelector('#luna-counter-' + dim.key);
+    input.addEventListener('input', function(){
+      counter.textContent = input.value.length + ' / 150';
+    });
+
+    card.querySelector('#luna-check-' + dim.key).addEventListener('click', function(){
+      checkDimension(dim);
+    });
+  });
+}
+
+function renderFeedback(dim, result, fromAI){
+  const el = document.getElementById('luna-feedback-' + dim.key);
+  el.className = 'dim-feedback ' + result.tier;
+  const icon = result.tier === 'strong' ? 'ti-check' : (result.tier === 'acceptable' ? 'ti-alert-triangle' : 'ti-x');
+  el.innerHTML =
+    '<i class="ti ' + icon + '"></i>' +
+    '<div><span class="fb-tag">' + result.tier + '</span>' + result.feedback +
+    (fromAI ? '<span class="fb-ai-note"><i class="ti ti-sparkles"></i> AI feedback</span>' : '') +
+    '</div>';
+}
+
+async function checkDimension(dim){
+  const input = document.getElementById('luna-input-' + dim.key);
+  const btn = document.getElementById('luna-check-' + dim.key);
+  const text = input.value;
+  const result = scoreQuestion(dim, text);
+  renderFeedback(dim, result, false);
+  markChecked(dim.key);
+
+  if (aiEnabled && text.trim()) {
+    btn.disabled = true;
+    const fbEl = document.getElementById('luna-feedback-' + dim.key);
+    const prevHTML = fbEl.innerHTML;
+    fbEl.innerHTML = '<i class="ti ti-loader-2"></i><div>Getting AI feedback\u2026</div>';
+    const aiResult = await requestAIFeedback(dim, text);
+    btn.disabled = false;
+    if (aiResult) {
+      renderFeedback(dim, aiResult, true);
+    } else {
+      fbEl.innerHTML = prevHTML + '<span class="fb-ai-note"><i class="ti ti-alert-circle"></i> AI feedback unavailable here \u2014 showing rule-based result.</span>';
+    }
+  }
+}
+
+function markChecked(key){
+  checkedCount[key] = true;
+  document.getElementById('luna-progress').textContent = Object.keys(checkedCount).length;
+}
+
+document.getElementById('luna-ai-toggle').addEventListener('click', function(){
+  aiEnabled = !aiEnabled;
+  this.classList.toggle('on', aiEnabled);
+});
+
+document.getElementById('luna-reset').addEventListener('click', function(){
+  resetAll();
+});
+
+function resetAll(){
+  checkedCount = {};
+  document.getElementById('luna-progress').textContent = '0';
+  DIMENSIONS.forEach(function(dim){
+    const input = document.getElementById('luna-input-' + dim.key);
+    const counter = document.getElementById('luna-counter-' + dim.key);
+    const fb = document.getElementById('luna-feedback-' + dim.key);
+    const btn = document.getElementById('luna-check-' + dim.key);
+    input.value = '';
+    counter.textContent = '0 / 150';
+    fb.className = 'dim-feedback hidden';
+    fb.innerHTML = '';
+    btn.disabled = false;
+  });
+}
+
+renderDims();
+})();
+</script>
+</div></body></html>
